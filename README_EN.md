@@ -16,12 +16,12 @@
   3. **Single frame** — plot one block or rectangle.
   4. **All drawing frames** — pick a sample frame block; all matching blocks in model space are plotted.
   5. **Arbitrary window selection** — pick a sample frame block, then select an area or pick blocks; matching blocks are plotted.
-- **Match by name or dimensions:** in area-based modes (polyline, all frames, window selection), blocks are accepted if they have the same name or the same bounding-box dimensions within the tolerance (`Допуск габаритов рамок, %`, default 3). The "Строгий поиск только по имени" (strict name-only search) checkbox disables dimension matching. Dimension filtering is not applied in Manual and Single frame modes.
+- **Match by name or dimensions:** in area-based modes (polyline, all frames, window selection), blocks are accepted if they have the same name or the same bounding-box dimensions within the tolerance (`Допуск габаритов рамок, %`, default 3; `0` or empty also means 3%). The "Строгий поиск только по имени" (strict name-only search) checkbox disables dimension matching. Dimension filtering is not applied in Manual and Single frame modes.
 - **3 sheet orientations:** landscape, portrait, and mixed (auto). In auto mode the orientation is chosen per frame from its dimensions; sheets with different orientations can be merged into one PDF.
 - **Sheet sorting:** by rows (left to right, top to bottom) or by columns.
-- **Automatic numbering:** sheets are named `prefix_suffix_NNN.pdf`, the merged file is `prefix_suffix_merged_NN.pdf`. The merged file number continues from existing files in the folder. If the suffix is empty, `prefix_NNN.pdf` / `prefix_merged_NN.pdf` is used.
-- **PDF merge:** after plotting, sheets are automatically merged into `prefix_suffix_merged_NN.pdf` in the output folder. Source PDFs are deleted or moved to a `<date_time>_merged` subfolder (the "Исходники после слияния" setting).
-- **Drawing state safety:** world UCS and `PLOTROTMODE=1` are enabled temporarily during plotting; the previous UCS, plotter/layout settings, and system variables are restored afterwards (even on error).
+- **Automatic numbering:** sheets are named `prefix_suffix_NNN.pdf` (numbering starts at `001` on every run), the merged file is `prefix_suffix_merged_NN.pdf`; the merged file number continues from existing files in the folder. If the suffix is empty, `prefix_NNN.pdf` / `prefix_merged_NN.pdf` is used.
+- **PDF merge:** after plotting, sheets are automatically merged into `prefix_suffix_merged_NN.pdf` in the output folder. Source PDFs from the current run are deleted or moved to a `<date_time>_merged` subfolder (the "Исходники после слияния" setting); PDFs that were already in the folder are not touched.
+- **Drawing state safety:** world UCS and `PLOTROTMODE=1` are enabled temporarily during plotting; afterwards (even on error) the UCS, plotter, paper size, orientation, plot type and style, and system variables (`PLOTROTMODE`, `BACKGROUNDPLOT`, `CMDECHO`) are restored.
 - **Settings persistence:** all parameters are stored in `%APPDATA%\PPDF\ppdf_settings.cfg`.
 - **Quick folder and name selection:** buttons "Обзор..." (Browse), "Из DWG" (From DWG), "Взять из DWG" (Take from DWG).
 - **Post-plot actions:** "Открыть файл после печати" (Open file after plotting), "Открыть папку после печати" (Open folder after plotting).
@@ -30,16 +30,17 @@
 
 1. **AutoCAD 2014** or newer.
 2. **`pdftk.exe`** and **`libiconv2.dll`** — only for PDF merging; both are included in the release archive. Without them plotting still works, but merging is skipped and the plotted sheets remain in a temporary subfolder of the output folder.
+   - `pdftk.exe` is located through the AutoCAD Support File Search Path. Add the script folder to the Support File Search Path (`OPTIONS` → "Files" tab), or copy `pdftk.exe` and `libiconv2.dll` into a folder that is already in that path (e.g. `Support`).
    - Standalone alternatives: [pdftk Server](https://www.pdflabs.com/tools/pdftk-server/) or [pdftk-java](https://gitlab.com/pdftk-java/pdftk).
-   - `pdftk.exe` must be located next to the script, in the AutoCAD support folder, or in any folder from the Support File Search Path.
 
 ## Installation
 
 1. Download `PPDF_v27.zip` from the [Releases](https://github.com/Mozzila-ru/PPDF/releases) section and unpack it into a convenient folder (e.g. `C:\PPDF\`). The archive contains `PPDF_v27.lsp`, `pdftk.exe`, and `libiconv2.dll`.
 2. In AutoCAD, run `APPLOAD` (or `_APPLOAD`).
 3. Select `PPDF_v27.lsp` and click "Load". For automatic loading, add the file to the Startup Suite.
-4. *(Recommended)* Add the script folder to Trusted Locations: `OPTIONS` → "Files" tab → "Trusted Locations".
-5. Run the `PPDF` command.
+4. *(Recommended)* Add the script folder to Trusted Locations (`OPTIONS` → "Files" tab → "Trusted Locations") to reduce security warnings when loading LISP and DCL files.
+5. To make PDF merging work, add the same folder to the Support File Search Path (`OPTIONS` → "Files" tab), or place `pdftk.exe` and `libiconv2.dll` into a folder that is already in that path.
+6. Run the `PPDF` command.
 
 > The script is saved in ANSI (CP1251) encoding. Do not convert it to UTF-8, otherwise the Russian interface text will break.
 
@@ -47,15 +48,16 @@
 
 1. Run the **`PPDF`** command.
 2. In the main window, set:
-   - **Folder** for PDFs (buttons "Обзор..." or "Из DWG" — the current drawing's folder).
-   - **Prefix and suffix** (the "Взять из DWG" button inserts the drawing name into the prefix).
+   - **Folder** for PDFs (defaults to Desktop; buttons "Обзор..." or "Из DWG" — the current drawing's folder).
+   - **Prefix and suffix** (by default the drawing name is inserted into the prefix; an empty prefix is also replaced with the drawing name; the "Взять из DWG" button inserts the drawing name into the prefix).
    - **Orientation**: landscape, portrait, or mixed (auto).
    - **Numbering order**: by rows or by columns.
    - **Plot mode**.
    - **Post-plot actions**.
-3. If needed, open **"НАСТРОЙКИ"** (Settings): plotter (default `DWG To PDF.pc3`), plot style, paper size, scale (`100` = 1:100, `0` or empty = fit), dimension tolerance, strict name-only search, merge mode, source file action. Click "Сохранить" (Save).
+3. If needed, open **"НАСТРОЙКИ"** (Settings): plotter (default `DWG To PDF.pc3`), plot style, paper size, scale (`100` = 1:100, `0` or empty = fit), dimension tolerance, strict name-only search, source file action. Click "Сохранить" (Save).
+   > The "Режим объединения" (merge mode) radio buttons (Последняя сессия / Текущая папка / Глобально) are saved in the settings in v27.0 but do not affect merging — it is always automatic.
 4. Click **"ПЕЧАТЬ"** (Plot) and follow the command-line prompts.
-5. When finished, the "Готово" (Done) window appears with "Открыть папку" (Open folder), "Открыть файл" (Open file), "Повторить печать" (Plot again), and "OK" buttons.
+5. After plotting: if "Открыть файл после печати" (Open file after plotting) is enabled (it is on by default) and merging succeeded, the merged PDF opens immediately. If that option is off or merging was not performed, the "Готово" (Done) window appears with "Открыть папку" (Open folder), "Открыть файл" (Open file; disabled when there is no merged file), "Повторить печать" (Plot again), and "OK" buttons.
 
 ### Frame selection modes
 
