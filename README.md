@@ -1,4 +1,4 @@
-**[English](README_EN.md) | Русский**
+[English](README_EN.md) | **Русский**
 
 # PPDF v27.0 — пакетная печать в PDF и объединение для AutoCAD
 
@@ -8,6 +8,8 @@
 
 - **русская** — `PPDF_v27.lsp` (кодировка ANSI/CP1251), архив `PPDF_v27.zip`;
 - **английская** — `PPDF_v27_eng.lsp` (чистый ASCII), архив `PPDF_v27_eng.zip`.
+
+Документация английской версии с англоязычными скриншотами — в [README_EN.md](README_EN.md).
 
 ![Главное окно PPDF v27.0](images/Main_Form.jpg)
 
