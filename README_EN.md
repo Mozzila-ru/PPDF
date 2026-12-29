@@ -4,6 +4,11 @@
 
 **PPDF** is an AutoLISP application for AutoCAD 2014 and newer. It finds frames (blocks or rectangles) in model space, plots each one to a separate PDF, and merges the sheets into a single file using `pdftk`.
 
+Two interface versions with identical functionality are available:
+
+- **Russian** — `PPDF_v27.lsp` (ANSI/CP1251 encoding), archive `PPDF_v27.zip`;
+- **English** — `PPDF_v27_eng.lsp` (plain ASCII), archive `PPDF_v27_eng.zip`.
+
 ![PPDF v27.0 main window](images/Main_Form.jpg)
 
 ![PPDF v27.0 settings window](images/Settings.jpg)
@@ -35,18 +40,18 @@
 
 ## Installation
 
-1. Download `PPDF_v27.zip` from the [Releases](https://github.com/Mozzila-ru/PPDF/releases) section and unpack it into a convenient folder (e.g. `C:\PPDF\`). The archive contains `PPDF_v27.lsp`, `pdftk.exe`, and `libiconv2.dll`.
+1. Download `PPDF_v27_eng.zip` (English UI) or `PPDF_v27.zip` (Russian UI) from the [Releases](https://github.com/Mozzila-ru/PPDF/releases) section and unpack it into a convenient folder (e.g. `C:\PPDF\`). The archive contains the script (`PPDF_v27_eng.lsp` or `PPDF_v27.lsp`), `pdftk.exe`, and `libiconv2.dll`.
 2. In AutoCAD, run `APPLOAD` (or `_APPLOAD`).
-3. Select `PPDF_v27.lsp` and click "Load". For automatic loading, add the file to the Startup Suite.
+3. Select `PPDF_v27_eng.lsp` (English UI) or `PPDF_v27.lsp` (Russian UI) and click "Load". For automatic loading, add the file to the Startup Suite.
 4. *(Recommended)* Add the script folder to Trusted Locations (`OPTIONS` → "Files" tab → "Trusted Locations") to reduce security warnings when loading LISP and DCL files.
 5. To make PDF merging work, add the same folder to the Support File Search Path (`OPTIONS` → "Files" tab), or place `pdftk.exe` and `libiconv2.dll` into a folder that is already in that path.
 6. Run the `PPDF` command.
 
-> The script is saved in ANSI (CP1251) encoding. Do not convert it to UTF-8, otherwise the Russian interface text will break.
+> The Russian script is saved in ANSI (CP1251) encoding. Do not convert it to UTF-8, otherwise the Russian interface text will break. The English script is saved in ASCII and is independent of the code page. Load only one of the scripts at a time — both define the `PPDF` command.
 
 ## Usage
 
-1. Run the **`PPDF`** command.
+1. Run the **`PPDF`** command. The English build uses English labels for all controls.
 2. In the main window, set:
    - **Folder** for PDFs (defaults to Desktop; buttons "Обзор..." or "Из DWG" — the current drawing's folder).
    - **Prefix and suffix** (by default the drawing name is inserted into the prefix; an empty prefix is also replaced with the drawing name; the "Взять из DWG" button inserts the drawing name into the prefix).
@@ -71,11 +76,12 @@
 
 `%APPDATA%\PPDF\ppdf_settings.cfg` (usually `C:\Users\<Name>\AppData\Roaming\PPDF\`). Temporary dialog DCL files are generated there as well.
 
-## Release archive
+## Release archives
 
-`PPDF_v27.zip`:
+`PPDF_v27_eng.zip` (English UI) and `PPDF_v27.zip` (Russian UI). Each archive contains:
 
-- `PPDF_v27.lsp` — PPDF v27.0 script;
+- `PPDF_v27_eng.lsp` — PPDF v27.0 script with the English interface (in `PPDF_v27_eng.zip`);
+- `PPDF_v27.lsp` — PPDF v27.0 script with the Russian interface (in `PPDF_v27.zip`);
 - `pdftk.exe` — PDF merging;
 - `libiconv2.dll` — library required by `pdftk.exe`.
 
