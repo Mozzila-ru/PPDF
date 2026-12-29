@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPDF — пакетная печать рамок AutoCAD в PDF и объединение листов (AutoLISP)</title>
+  <meta name="description" content="Бесплатная AutoLISP-программа для AutoCAD: пакетная печать рамок в PDF и объединение листов в один файл через pdftk. 5 режимов выбора, смешанная ориентация.">
+  <meta name="keywords" content="пакетная печать AutoCAD, печать рамок в PDF, AutoCAD в PDF, AutoLISP, объединение PDF, pdftk, пакетная печать чертежей, PPDF">
+  <meta name="author" content="Mozzila-ru">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#c62828">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mozzila-ru.github.io/PPDF/ru/">
+  <link rel="alternate" hreflang="en" href="https://mozzila-ru.github.io/PPDF/">
+  <link rel="alternate" hreflang="ru" href="https://mozzila-ru.github.io/PPDF/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://mozzila-ru.github.io/PPDF/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PPDF">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="PPDF — пакетная печать рамок AutoCAD в PDF и объединение листов">
+  <meta property="og:description" content="Напечатайте все рамки чертежа AutoCAD в PDF и объедините листы в один файл. Бесплатная AutoLISP-программа: 5 режимов выбора, смешанная ориентация, автонумерация.">
+  <meta property="og:url" content="https://mozzila-ru.github.io/PPDF/ru/">
+  <meta property="og:image" content="https://mozzila-ru.github.io/PPDF/assets/Main_Form.jpg">
+  <meta property="og:image:width" content="530">
+  <meta property="og:image:height" content="462">
+  <meta property="og:image:alt" content="Главное окно PPDF v27.0 с русским интерфейсом">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PPDF — пакетная печать рамок AutoCAD в PDF и объединение листов">
+  <meta name="twitter:description" content="Бесплатная AutoLISP-программа: пакетная печать рамок AutoCAD в PDF и объединение листов в один файл через pdftk.">
+  <meta name="twitter:image" content="https://mozzila-ru.github.io/PPDF/assets/Main_Form.jpg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PPDF",
+    "alternateName": "PPDF для AutoCAD",
+    "url": "https://mozzila-ru.github.io/PPDF/ru/",
+    "description": "Бесплатная AutoLISP-программа для AutoCAD 2014 и новее: пакетная печать рамок чертежа (блоков или прямоугольников) в PDF и объединение листов в один PDF с помощью pdftk.",
+    "applicationCategory": "DesignApplication",
+    "applicationSubCategory": "AutoCAD plugin",
+    "operatingSystem": "Windows",
+    "softwareVersion": "27.0",
+    "softwareRequirements": "AutoCAD 2014 или новее",
+    "license": "https://github.com/Mozzila-ru/PPDF/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "inLanguage": "ru",
+    "downloadUrl": "https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0/PPDF_v27.zip",
+    "installUrl": "https://github.com/Mozzila-ru/PPDF/releases",
+    "codeRepository": "https://github.com/Mozzila-ru/PPDF",
+    "screenshot": "https://mozzila-ru.github.io/PPDF/assets/Main_Form.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "Mozzila-ru",
+      "url": "https://github.com/Mozzila-ru"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Как пакетно напечатать рамки AutoCAD в PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Загрузите PPDF через APPLOAD, выполните команду PPDF, выберите режим и укажите рамки. PPDF напечатает каждую рамку в отдельный PDF и объединит листы в один файл с помощью pdftk."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Работает ли PPDF без pdftk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Печать работает и без него, но объединение будет пропущено, если pdftk.exe не найден в пути поиска файлов поддержки AutoCAD. pdftk.exe и libiconv2.dll входят в архив релиза."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "В каких версиях AutoCAD работает PPDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PPDF работает в AutoCAD 2014 и новее под Windows. Это AutoLISP-скрипт: для работы достаточно загрузить его командой APPLOAD."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "PPDF бесплатна?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да. PPDF распространяется бесплатно по лицензии MIT, исходный код открыт на GitHub."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Зачем два скрипта PPDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Есть английская сборка (PPDF_v27_eng.lsp, чистый ASCII) и русская (PPDF_v27.lsp, ANSI/CP1251). Возможности у них одинаковые, и обе определяют команду PPDF, поэтому загружайте только один скрипт за раз."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./" aria-label="PPDF — главная">
+        <img src="../assets/favicon.svg" width="30" height="30" alt="">
+        <span>PPDF</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как работает</a>
+        <a href="#download">Скачать</a>
+        <a href="#faq">Вопросы</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README.md">Документация</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang" href="../" lang="en" hreflang="en">English</a>
+        <a class="btn btn-primary btn-small" href="#download">Скачать</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">v27.0 · Бесплатно и с открытым кодом · AutoCAD 2014+</p>
+          <h1>Пакетная печать рамок AutoCAD в PDF — и объединение листов в один файл</h1>
+          <p class="lead">PPDF — это программа на AutoLISP, которая находит рамки чертежа в пространстве модели, печатает каждый лист в PDF и объединяет всё через <code>pdftk</code>. Выбор рамок замкнутой полилинией, рамкой выделения или по одной — ориентация, нумерация и объединение выполняются автоматически.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0/PPDF_v27.zip">⬇ Скачать PPDF_v27.zip <small>v27.0 · 3,4 МБ</small></a>
+            <a class="btn" href="https://github.com/Mozzila-ru/PPDF">Исходный код на GitHub</a>
+          </div>
+          <ul class="ticks">
+            <li>5 режимов выбора рамок</li>
+            <li>Альбомная, книжная и смешанная ориентация</li>
+            <li>Подбор блоков по имени или габаритам</li>
+            <li>Автонумерация и объединение PDF</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="../assets/Main_Form.jpg" width="530" height="462" alt="Главное окно PPDF v27.0: русский интерфейс для пакетной печати рамок AutoCAD в PDF" loading="eager">
+          <figcaption>PPDF v27.0 — главное окно (русский интерфейс)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Всё для пакетной печати в PDF в AutoCAD</h2>
+          <p>PPDF превращает чертёж с множеством рамок в один правильно упорядоченный PDF — без ручной печати, переименования и склейки.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="ico" aria-hidden="true">🗂️</span>
+            <h3>5 режимов выбора рамок</h3>
+            <p>Замкнутая полилиния, выборочная, одна рамка, все рамки чертежа или произвольный выбор рамкой. Выберите подходящий для вашего чертежа.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">📐</span>
+            <h3>Подбор по имени или габаритам</h3>
+            <p>В режимах по области берутся блоки с тем же именем <em>или</em> с теми же габаритами в пределах допуска (по умолчанию 3%). Строгий поиск только по имени — по желанию.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🔄</span>
+            <h3>Альбомная, книжная и смешанная</h3>
+            <p>В режиме «Смешанная (авто)» ориентация определяется для каждой рамки по её размерам, поэтому листы разных ориентаций можно объединить в один PDF.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🔢</span>
+            <h3>Автоматическая нумерация</h3>
+            <p>Листы получают имена <code>prefix_suffix_NNN.pdf</code>, итоговый файл — <code>prefix_suffix_merged_NN.pdf</code>. Нумерация продолжается с учётом уже существующих файлов в папке.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">📎</span>
+            <h3>Объединение PDF в один клик</h3>
+            <p><code>pdftk</code> входит в архив. После печати листы объединяются в один PDF; исходные файлы можно удалить или переместить в подпапку-архив.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🛡️</span>
+            <h3>Безопасное состояние чертежа</h3>
+            <p>На время печати включаются мировая ПСК и <code>PLOTROTMODE=1</code>; после печати (даже при ошибке) восстанавливаются ПСК, плоттер, формат, стиль печати и системные переменные.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как это работает</h2>
+          <p>От DWG с рамками до одного PDF за четыре шага.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="num">1</span>
+            <h3>Распакуйте и загрузите</h3>
+            <p>Распакуйте архив в папку (например, <code>C:\PPDF</code>), выполните <code>APPLOAD</code> в AutoCAD и загрузите <code>PPDF_v27.lsp</code>.</p>
+          </article>
+          <article class="step">
+            <span class="num">2</span>
+            <h3>Настройте вывод</h3>
+            <p>Укажите папку для PDF, префикс и суффикс, ориентацию (Альбомная, Книжная или Смешанная (авто)) и порядок нумерации: «По строкам» или «По столбцам».</p>
+          </article>
+          <article class="step">
+            <span class="num">3</span>
+            <h3>Выберите рамки</h3>
+            <p>Выполните команду <code>PPDF</code>, нажмите <strong>«П Е Ч А Т Ь»</strong> и выберите рамки внутри замкнутой полилинии, рамкой выделения, по одной или все подходящие блоки.</p>
+          </article>
+          <article class="step">
+            <span class="num">4</span>
+            <h3>Получите один PDF</h3>
+            <p>PPDF напечатает каждую рамку, объединит листы в <code>prefix_suffix_merged_NN.pdf</code> и откроет результат, если включено «Открыть файл после печати».</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>Скачать PPDF v27.0</h2>
+          <p>Бесплатно, лицензия MIT, для AutoCAD 2014 и новее под Windows. В оба архива входят <code>pdftk.exe</code> и <code>libiconv2.dll</code>.</p>
+        </div>
+        <div class="downloads">
+          <article class="dl-card featured">
+            <h3>Русская сборка</h3>
+            <p class="sub"><code>PPDF_v27.zip</code> · русский интерфейс, кодировка ANSI/CP1251</p>
+            <ul>
+              <li>Полностью русский интерфейс</li>
+              <li><code>PPDF_v27.lsp</code></li>
+              <li><code>pdftk.exe</code> и <code>libiconv2.dll</code> для объединения PDF</li>
+            </ul>
+            <a class="btn btn-primary" href="https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0/PPDF_v27.zip">⬇ Скачать PPDF_v27.zip</a>
+            <p class="dl-meta">v27.0 · 3,4 МБ · <a href="https://github.com/Mozzila-ru/PPDF/releases/tag/release-v27.0">Заметки о релизе</a> · <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README.md">README</a></p>
+          </article>
+          <article class="dl-card">
+            <h3>Английская сборка</h3>
+            <p class="sub"><code>PPDF_v27_eng.zip</code> · чистый ASCII, не зависит от кодовой страницы</p>
+            <ul>
+              <li>Тот же функционал, английский интерфейс</li>
+              <li><code>PPDF_v27_eng.lsp</code></li>
+              <li><code>pdftk.exe</code> и <code>libiconv2.dll</code> для объединения PDF</li>
+            </ul>
+            <a class="btn" href="https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0-en/PPDF_v27_eng.zip">⬇ Скачать PPDF_v27_eng.zip</a>
+            <p class="dl-meta">v27.0 · 3,4 МБ · <a href="https://github.com/Mozzila-ru/PPDF/releases/tag/release-v27.0-en">Заметки о релизе</a> · <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README_EN.md">README (EN)</a></p>
+          </article>
+        </div>
+        <div class="note">
+          <p><strong>Советы по установке:</strong> добавьте папку со скриптом в «Доверенные расположения» (рекомендуется) и в «Путь поиска файлов поддержки», чтобы PPDF нашёл <code>pdftk.exe</code> для объединения (<code>OPTIONS</code> → вкладка «Файлы»).</p>
+          <p>Обе сборки определяют команду <code>PPDF</code> — загружайте только одну из них за раз. Настройки хранятся в <code>%APPDATA%\PPDF\ppdf_settings.cfg</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Привычные окна AutoCAD</h2>
+          <p>Простые DCL-окна: параметры печати в главном окне, плоттер, формат, стиль и объединение — в настройках.</p>
+        </div>
+        <figure class="shot narrow">
+          <img src="../assets/Settings.jpg" width="492" height="524" alt="Окно настроек PPDF: плоттер, стиль печати, формат, масштаб, допуск габаритов рамок и действия после объединения" loading="lazy">
+          <figcaption>Настройки PPDF — плоттер, формат, масштаб, допуск и действия после объединения</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Как пакетно напечатать рамки AutoCAD в PDF?</summary>
+            <p>Загрузите PPDF через <code>APPLOAD</code>, выполните команду <code>PPDF</code>, выберите режим и укажите рамки. PPDF напечатает каждую рамку в отдельный PDF и объединит листы в один файл с помощью <code>pdftk</code>.</p>
+          </details>
+          <details>
+            <summary>Работает ли PPDF без pdftk?</summary>
+            <p>Печать работает и без него, но объединение будет пропущено, если <code>pdftk.exe</code> не найден в пути поиска файлов поддержки AutoCAD. <code>pdftk.exe</code> и <code>libiconv2.dll</code> входят в архив релиза.</p>
+          </details>
+          <details>
+            <summary>В каких версиях AutoCAD работает PPDF?</summary>
+            <p>PPDF работает в AutoCAD 2014 и новее под Windows. Это AutoLISP-скрипт: для работы достаточно загрузить его командой <code>APPLOAD</code>.</p>
+          </details>
+          <details>
+            <summary>PPDF бесплатна?</summary>
+            <p>Да. PPDF распространяется бесплатно по лицензии MIT, исходный код открыт на <a href="https://github.com/Mozzila-ru/PPDF">GitHub</a>.</p>
+          </details>
+          <details>
+            <summary>Зачем два скрипта PPDF?</summary>
+            <p>Есть английская сборка (<code>PPDF_v27_eng.lsp</code>, чистый ASCII) и русская (<code>PPDF_v27.lsp</code>, ANSI/CP1251). Возможности у них одинаковые, и обе определяют команду <code>PPDF</code>, поэтому загружайте только один скрипт за раз.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© Mozzila-ru · PPDF v27.0 · Лицензия MIT · Сторонние компоненты: pdftk (GPL v2), libiconv (LGPL)</div>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="https://github.com/Mozzila-ru/PPDF">GitHub</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/releases">Релизы</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README.md">Документация</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/issues">Сообщить об ошибке</a>
+        <a href="../" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

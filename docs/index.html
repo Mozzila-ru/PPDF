@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPDF — Batch PDF Plotting &amp; Merging for AutoCAD (free AutoLISP tool)</title>
+  <meta name="description" content="Free AutoLISP tool for AutoCAD: batch plot frames (blocks or rectangles) to PDF and merge sheets into one file with pdftk. 5 selection modes, mixed orientation.">
+  <meta name="keywords" content="AutoCAD batch plot, batch plot to PDF, AutoLISP, AutoCAD plugin, merge PDF, pdftk, DWG to PDF, plot frames, batch printing, PPDF">
+  <meta name="author" content="Mozzila-ru">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#c62828">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mozzila-ru.github.io/PPDF/">
+  <link rel="alternate" hreflang="en" href="https://mozzila-ru.github.io/PPDF/">
+  <link rel="alternate" hreflang="ru" href="https://mozzila-ru.github.io/PPDF/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://mozzila-ru.github.io/PPDF/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PPDF">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="PPDF — Batch PDF Plotting &amp; Merging for AutoCAD">
+  <meta property="og:description" content="Plot every frame in your AutoCAD drawing to PDF and merge the sheets into one file. Free AutoLISP tool with 5 selection modes, mixed orientation and automatic numbering.">
+  <meta property="og:url" content="https://mozzila-ru.github.io/PPDF/">
+  <meta property="og:image" content="https://mozzila-ru.github.io/PPDF/assets/Main_Form_eng.jpg">
+  <meta property="og:image:width" content="527">
+  <meta property="og:image:height" content="462">
+  <meta property="og:image:alt" content="PPDF v27.0 main window with English interface">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PPDF — Batch PDF Plotting &amp; Merging for AutoCAD">
+  <meta name="twitter:description" content="Free AutoLISP tool: batch plot AutoCAD frames to PDF and merge sheets into one file with pdftk.">
+  <meta name="twitter:image" content="https://mozzila-ru.github.io/PPDF/assets/Main_Form_eng.jpg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PPDF",
+    "alternateName": "PPDF for AutoCAD",
+    "url": "https://mozzila-ru.github.io/PPDF/",
+    "description": "Free AutoLISP application for AutoCAD 2014 and newer that batch plots drawing frames (blocks or rectangles) to PDF and merges the sheets into a single PDF with pdftk.",
+    "applicationCategory": "DesignApplication",
+    "applicationSubCategory": "AutoCAD plugin",
+    "operatingSystem": "Windows",
+    "softwareVersion": "27.0",
+    "softwareRequirements": "AutoCAD 2014 or newer",
+    "license": "https://github.com/Mozzila-ru/PPDF/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "inLanguage": ["en", "ru"],
+    "downloadUrl": "https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0-en/PPDF_v27_eng.zip",
+    "installUrl": "https://github.com/Mozzila-ru/PPDF/releases",
+    "codeRepository": "https://github.com/Mozzila-ru/PPDF",
+    "screenshot": "https://mozzila-ru.github.io/PPDF/assets/Main_Form_eng.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "Mozzila-ru",
+      "url": "https://github.com/Mozzila-ru"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I batch plot frames to PDF in AutoCAD?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Load PPDF with APPLOAD, run the PPDF command, choose a selection mode and pick the drawing frames. PPDF plots each frame to a separate PDF and merges the sheets into one file with pdftk."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does PPDF work without pdftk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Plotting works on its own, but PDF merging is skipped if pdftk.exe is not found in the AutoCAD Support File Search Path. pdftk.exe and libiconv2.dll are included in the release archive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which AutoCAD versions are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PPDF works in AutoCAD 2014 and newer on Windows. It is written in AutoLISP and needs no installation beyond loading the script with APPLOAD."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is PPDF free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. PPDF is free and open source under the MIT License; the source code is available on GitHub."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are there two PPDF scripts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is an English build (PPDF_v27_eng.lsp, plain ASCII) and a Russian build (PPDF_v27.lsp, ANSI/CP1251). Both have identical features and define the PPDF command, so load only one of them at a time."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./" aria-label="PPDF home">
+        <img src="assets/favicon.svg" width="30" height="30" alt="">
+        <span>PPDF</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README_EN.md">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang" href="ru/" lang="ru" hreflang="ru">Русский</a>
+        <a class="btn btn-primary btn-small" href="#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">v27.0 · Free &amp; open source · AutoCAD 2014+</p>
+          <h1>Batch plot AutoCAD frames to PDF — then merge them into one file</h1>
+          <p class="lead">PPDF is an AutoLISP tool that finds drawing frames in model space, plots each sheet to PDF and merges everything with <code>pdftk</code>. Pick frames by closed polyline, window or one by one — PPDF handles orientation, numbering and merging.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0-en/PPDF_v27_eng.zip">⬇ Download PPDF_v27_eng.zip <small>v27.0 · 3.4 MB</small></a>
+            <a class="btn" href="https://github.com/Mozzila-ru/PPDF">View on GitHub</a>
+          </div>
+          <ul class="ticks">
+            <li>5 frame selection modes</li>
+            <li>Landscape, portrait &amp; mixed orientation</li>
+            <li>Match blocks by name or dimensions</li>
+            <li>Automatic PDF merge and numbering</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="assets/Main_Form_eng.jpg" width="527" height="462" alt="PPDF v27.0 main window: English interface for batch plotting AutoCAD frames to PDF" loading="eager">
+          <figcaption>PPDF v27.0 — main window (English UI)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything you need for batch PDF plotting in AutoCAD</h2>
+          <p>PPDF turns a drawing full of layouts into a single, correctly ordered PDF — without manual plotting, renaming and merging.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="ico" aria-hidden="true">🗂️</span>
+            <h3>5 frame selection modes</h3>
+            <p>Closed polyline, selective click, single frame, all frames in the drawing, or window selection. Pick the one that fits your drawing.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">📐</span>
+            <h3>Match frames by name or size</h3>
+            <p>Area-based modes accept blocks with the same name <em>or</em> the same bounding-box dimensions within tolerance (3% by default). Strict name-only search is optional.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🔄</span>
+            <h3>Landscape, portrait &amp; mixed</h3>
+            <p>In Mixed (Auto) mode the orientation is chosen per frame from its dimensions, so portrait and landscape sheets can be merged into one PDF.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🔢</span>
+            <h3>Automatic numbering</h3>
+            <p>Sheets are named <code>prefix_suffix_NNN.pdf</code> and the merged file <code>prefix_suffix_merged_NN.pdf</code>. Numbering safely continues across runs.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">📎</span>
+            <h3>One-click PDF merge</h3>
+            <p><code>pdftk</code> is bundled in the archive. After plotting, sheets are merged into a single PDF; source files can be deleted or moved to an archive subfolder.</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🛡️</span>
+            <h3>Safe drawing state</h3>
+            <p>World UCS and <code>PLOTROTMODE=1</code> are set temporarily; afterwards the UCS, plotter, paper size, plot style and system variables are restored — even on error.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>From a DWG full of frames to one merged PDF in four steps.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="num">1</span>
+            <h3>Unpack &amp; load</h3>
+            <p>Unpack the archive into a folder (e.g. <code>C:\PPDF</code>), run <code>APPLOAD</code> in AutoCAD and load <code>PPDF_v27_eng.lsp</code>.</p>
+          </article>
+          <article class="step">
+            <span class="num">2</span>
+            <h3>Set output</h3>
+            <p>Choose the PDF folder, prefix and suffix, orientation (Landscape, Portrait or Mixed Auto) and sheet order: by rows or by columns.</p>
+          </article>
+          <article class="step">
+            <span class="num">3</span>
+            <h3>Select frames</h3>
+            <p>Run the <code>PPDF</code> command, click <strong>P L O T</strong> and pick frames inside a closed polyline, with a window, one by one, or all matching blocks.</p>
+          </article>
+          <article class="step">
+            <span class="num">4</span>
+            <h3>Get one PDF</h3>
+            <p>PPDF plots each frame, merges the sheets into <code>prefix_suffix_merged_NN.pdf</code> and opens the result if <em>Open file after plotting</em> is enabled.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download PPDF v27.0</h2>
+          <p>Free, MIT licensed, for AutoCAD 2014 and newer on Windows. Both archives include <code>pdftk.exe</code> and <code>libiconv2.dll</code>.</p>
+        </div>
+        <div class="downloads">
+          <article class="dl-card featured">
+            <h3>English build</h3>
+            <p class="sub"><code>PPDF_v27_eng.zip</code> · plain ASCII script, independent of code page</p>
+            <ul>
+              <li>Complete English interface</li>
+              <li><code>PPDF_v27_eng.lsp</code></li>
+              <li><code>pdftk.exe</code> and <code>libiconv2.dll</code> for PDF merging</li>
+            </ul>
+            <a class="btn btn-primary" href="https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0-en/PPDF_v27_eng.zip">⬇ Download PPDF_v27_eng.zip</a>
+            <p class="dl-meta">v27.0 · 3.4 MB · <a href="https://github.com/Mozzila-ru/PPDF/releases/tag/release-v27.0-en">Release notes</a> · <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README_EN.md">README</a></p>
+          </article>
+          <article class="dl-card">
+            <h3>Russian build</h3>
+            <p class="sub"><code>PPDF_v27.zip</code> · Russian interface, ANSI/CP1251 script</p>
+            <ul>
+              <li>Same features as the English build</li>
+              <li><code>PPDF_v27.lsp</code></li>
+              <li><code>pdftk.exe</code> and <code>libiconv2.dll</code> for PDF merging</li>
+            </ul>
+            <a class="btn" href="https://github.com/Mozzila-ru/PPDF/releases/download/release-v27.0/PPDF_v27.zip">⬇ Download PPDF_v27.zip</a>
+            <p class="dl-meta">v27.0 · 3.4 MB · <a href="https://github.com/Mozzila-ru/PPDF/releases/tag/release-v27.0">Release notes</a> · <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README.md">README (RU)</a></p>
+          </article>
+        </div>
+        <div class="note">
+          <p><strong>Installation tips:</strong> add the folder with the script to <em>Trusted Locations</em> (recommended), and add it to the <em>Support File Search Path</em> so PPDF can find <code>pdftk.exe</code> for merging (<code>OPTIONS</code> → Files tab).</p>
+          <p>Both builds define the <code>PPDF</code> command — load only one of them at a time. Settings are stored in <code>%APPDATA%\PPDF\ppdf_settings.cfg</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Native AutoCAD dialogs</h2>
+          <p>Simple DCL windows: plot parameters in the main window, plotter, paper size, style and merge options in Settings.</p>
+        </div>
+        <figure class="shot narrow">
+          <img src="assets/Settings_eng.jpg" width="492" height="524" alt="PPDF settings dialog: plotter, plot style, paper size, scale, frame size tolerance and merge options" loading="lazy">
+          <figcaption>PPDF Settings — plotter, paper size, scale, tolerance and post-merge actions</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>How do I batch plot frames to PDF in AutoCAD?</summary>
+            <p>Load PPDF with <code>APPLOAD</code>, run the <code>PPDF</code> command, choose a selection mode and pick the drawing frames. PPDF plots each frame to a separate PDF and merges the sheets into one file with <code>pdftk</code>.</p>
+          </details>
+          <details>
+            <summary>Does PPDF work without pdftk?</summary>
+            <p>Plotting works on its own, but PDF merging is skipped if <code>pdftk.exe</code> is not found in the AutoCAD Support File Search Path. <code>pdftk.exe</code> and <code>libiconv2.dll</code> are included in the release archive.</p>
+          </details>
+          <details>
+            <summary>Which AutoCAD versions are supported?</summary>
+            <p>PPDF works in AutoCAD 2014 and newer on Windows. It is written in AutoLISP and needs no installation beyond loading the script with <code>APPLOAD</code>.</p>
+          </details>
+          <details>
+            <summary>Is PPDF free?</summary>
+            <p>Yes. PPDF is free and open source under the MIT License; the source code is available on <a href="https://github.com/Mozzila-ru/PPDF">GitHub</a>.</p>
+          </details>
+          <details>
+            <summary>Why are there two PPDF scripts?</summary>
+            <p>There is an English build (<code>PPDF_v27_eng.lsp</code>, plain ASCII) and a Russian build (<code>PPDF_v27.lsp</code>, ANSI/CP1251). Both have identical features and define the <code>PPDF</code> command, so load only one of them at a time.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© Mozzila-ru · PPDF v27.0 · MIT License · Third-party: pdftk (GPL v2), libiconv (LGPL)</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://github.com/Mozzila-ru/PPDF">GitHub</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/releases">Releases</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/blob/main/README_EN.md">Documentation</a>
+        <a href="https://github.com/Mozzila-ru/PPDF/issues">Report an issue</a>
+        <a href="ru/" lang="ru" hreflang="ru">Русский</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

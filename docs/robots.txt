@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mozzila-ru.github.io/PPDF/sitemap.xml
